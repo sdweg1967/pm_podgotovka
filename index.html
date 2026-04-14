@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Прикладная Механика — Учебный материал</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            line-height: 1.6;
+            color: #1a1a1a;
+            background: #f5f5f5;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 16px;
+        }
+
+        header {
+            background: #1e3a5f;
+            color: white;
+            padding: 20px 16px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        nav {
+            background: white;
+            padding: 12px 16px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+        }
+
+        nav a {
+            display: inline-block;
+            padding: 8px 12px;
+            background: #1e3a5f;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            background: #2c5282;
+        }
+
+        main {
+            background: white;
+            margin: 16px 0;
+            padding: 20px 16px;
+            border-radius: 8px;
+        }
+
+        section {
+            margin-bottom: 24px;
+            padding: 16px;
+            background: #fafafa;
+            border-left: 4px solid #1e3a5f;
+            border-radius: 0 4px 4px 0;
+        }
+
+        h2 {
+            color: #1e3a5f;
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        h3 {
+            color: #2c5282;
+            font-size: 1.1rem;
+            margin: 16px 0 10px;
+        }
+
+        h4 {
+            color: #1a1a1a;
+            font-size: 1rem;
+            margin: 12px 0 8px;
+            font-weight: 600;
+        }
+
+        .simple {
+            background: #fff9e6;
+            padding: 12px;
+            border-radius: 4px;
+            margin: 10px 0;
+            border-left: 3px solid #f59e0b;
+        }
+
+        .simple strong {
+            color: #92400e;
+        }
+
+        .pro {
+            background: #f0f9ff;
+            padding: 12px;
+            border-radius: 4px;
+            margin: 10px 0;
+            border-left: 3px solid #0ea5e9;
+        }
+
+        .pro strong {
+            color: #075985;
+        }
+
+        .formula {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 12px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 1rem;
+            text-align: center;
+            margin: 12px 0;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 12px 0;
+            font-size: 0.9rem;
+        }
+
+        th, td {
+            padding: 10px;
+            text-align: left;
+            border: 1px solid #e2e8f0;
+        }
+
+        th {
+            background: #1e3a5f;
+            color: white;
+            font-weight: 600;
+        }
+
+        tr:nth-child(even) {
+            background: #f8fafc;
+        }
+
+        .card {
+            background: white;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #e2e8f0;
+            border-radius: 4px;
+        }
+
+        .card h4 {
+            margin-bottom: 6px;
+        }
+
+        .check {
+            display: flex;
+            align-items: center;
+            padding: 6px 0;
+            cursor: pointer;
+        }
+
+        .check input {
+            margin-right: 8px;
+            width: 16px;
+            height: 16px;
+        }
+
+        .highlight {
+            background: #fef08a;
+            padding: 2px 4px;
+            border-radius: 2px;
+            font-weight: 600;
+        }
+
+        .exam-tip {
+            background: #fef2f2;
+            border-left: 3px solid #dc2626;
+            padding: 10px 12px;
+            margin: 12px 0;
+            border-radius: 0 4px 4px 0;
+            font-size: 0.9rem;
+        }
+
+        /* Quiz styles */
+        .quiz-container {
+            background: white;
+            padding: 16px;
+            border-radius: 8px;
+            margin: 16px 0;
+        }
+
+        .question {
+            margin-bottom: 20px;
+            padding: 12px;
+            background: #f8fafc;
+            border-radius: 4px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .question h4 {
+            margin-bottom: 10px;
+        }
+
+        .options label {
+            display: block;
+            padding: 8px;
+            margin: 4px 0;
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .options label:hover {
+            background: #f1f5f9;
+        }
+
+        .options input[type="radio"] {
+            margin-right: 8px;
+        }
+
+        button {
+            background: #1e3a5f;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            width: 100%;
+            margin: 8px 0;
+        }
+
+        button:hover {
+            background: #2c5282;
+        }
+
+        .result {
+            margin-top: 12px;
+            padding: 12px;
+            border-radius: 4px;
+            font-weight: 500;
+            display: none;
+        }
+
+        .result.correct {
+            background: #dcfce7;
+            color: #166534;
+            border: 1px solid #86efac;
+        }
+
+        .result.incorrect {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fca5a5;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 4px;
+            margin: 12px 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #1e3a5f;
+            width: 0%;
+            transition: width 0.3s;
+        }
+
+        footer {
+            background: #1e3a5f;
+            color: white;
+            text-align: center;
+            padding: 16px;
+            margin-top: 24px;
+            font-size: 0.85rem;
+        }
+
+        /* Mobile responsive */
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 1.3rem;
+            }
+
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            nav a {
+                width: 100%;
+                text-align: center;
+            }
+
+            main {
+                padding: 16px 12px;
+            }
+
+            section {
+                padding: 12px;
+            }
+
+            table {
+                font-size: 0.8rem;
+            }
+
+            th, td {
+                padding: 8px 6px;
+            }
+
+            .formula {
+                font-size: 0.9rem;
+                padding: 10px;
+            }
+        }
+
+        @media print {
+            nav, button {
+                display: none;
+            }
+
+            body {
+                background: white;
+            }
+
+            section {
+                break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>ПРИКЛАДНАЯ МЕХАНИКА</h1>
+    <p>Учебный материал для подготовки к экзамену | ИПСА ГПС МЧС России</p>
+</header>
+
+<nav>
+    <ul>
+        <li><a href="#napryazhenie">Напряжение</a></li>
+        <li><a href="#guk">Закон Гука</a></li>
+        <li><a href="#prochnost">Условия прочности</a></li>
+        <li><a href="#deform">Деформации</a></li>
+        <li><a href="#izgib">Изгиб</a></li>
+        <li><a href="#udlinenie">Удлинение</a></li>
+        <li><a href="#test">Тест</a></li>
+    </ul>
+</nav>
+
+<main class="container">
+
+<!-- 1. НАПРЯЖЕНИЕ -->
+<section id="napryazhenie">
+    <h2>1. НАПРЯЖЕНИЕ</h2>
+
+    <div class="simple">
+        <strong>Простыми словами:</strong><br>
+        Представь, что тянешь резиновый жгут. Внутри него возникают силы, которые сопротивляются растяжению. Напряжение — это сколько силы приходится на 1 квадратный миллиметр площади этого жгута. Чем тоньше жгут — тем больше напряжение при той же силе.
+    </div>
+
+    <div class="pro">
+        <strong>Официальное определение:</strong><br>
+        Напряжение — это мера интенсивности внутренних сил, возникающих в деформируемом теле под действием внешних нагрузок, отнесённая к единице площади поперечного сечения. Характеризует прочностное состояние материала в данной точке.
+    </div>
+
+    <h3>Виды напряжений:</h3>
+    <table>
+        <tr>
+            <th>Вид</th>
+            <th>Обозначение</th>
+            <th>Формула</th>
+            <th>Единицы</th>
+        </tr>
+        <tr>
+            <td><strong>Нормальное</strong></td>
+            <td><span class="highlight">σ</span> (сигма)</td>
+            <td>σ = N / A</td>
+            <td>МПа = Н/мм²</td>
+        </tr>
+        <tr>
+            <td><strong>Касательное</strong></td>
+            <td><span class="highlight">τ</span> (тау)</td>
+            <td>τ = Q / A</td>
+            <td>МПа</td>
+        </tr>
+    </table>
+
+    <div class="formula">
+        σ = N / A &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp; τ = Q / A
+    </div>
+
+    <div class="exam-tip">
+        На экзамене: «Нормальное напряжение σ действует перпендикулярно плоскости сечения, касательное τ — в плоскости сечения. Единица измерения — мегапаскаль (МПа)».
+    </div>
+</section>
+
+<!-- 2. ЗАКОН ГУКА -->
+<section id="guk">
+    <h2>2. ЗАКОН ГУКА (ОБЯЗАТЕЛЬНО)</h2>
+
+    <div class="simple">
+        <strong>Простыми словами:</strong><br>
+        Если тянуть пружину немного — она удлиняется пропорционально силе. Отпустил — вернулась. Это закон Гука: чем больше тянешь, тем больше удлиняется, но только пока материал не начал «плыть».
+    </div>
+
+    <div class="pro">
+        <strong>Официальная формулировка:</strong><br>
+        В пределах упругости деформации тела прямо пропорциональны приложенным напряжениям. Справедлив до предела пропорциональности материала.
+    </div>
+
+    <h3>Основные формулы:</h3>
+    <div class="formula">
+        σ = E · ε
+    </div>
+    <div class="formula">
+        Δl = (N · l) / (E · A)
+    </div>
+
+    <h3>При сдвиге:</h3>
+    <div class="formula">
+        τ = G · γ
+    </div>
+
+    <h3>Параметры:</h3>
+    <table>
+        <tr>
+            <th>Обозначение</th>
+            <th>Параметр</th>
+            <th>Значение для стали</th>
+        </tr>
+        <tr>
+            <td><strong>E</strong></td>
+            <td>Модуль Юнга (модуль упругости 1-го рода)</td>
+            <td>2·10⁵ МПа</td>
+        </tr>
+        <tr>
+            <td><strong>G</strong></td>
+            <td>Модуль сдвига (модуль упругости 2-го рода)</td>
+            <td>≈ 8·10⁴ МПа</td>
+        </tr>
+        <tr>
+            <td><strong>μ</strong></td>
+            <td>Коэффициент Пуассона</td>
+            <td>0,3</td>
+        </tr>
+        <tr>
+            <td><strong>ε</strong></td>
+            <td>Относительное удлинение</td>
+            <td>ε = Δl / l₀</td>
+        </tr>
+        <tr>
+            <td><strong>γ</strong></td>
+            <td>Угол сдвига</td>
+            <td>в радианах</td>
+        </tr>
+    </table>
+
+    <div class="formula">
+        G = E / [2(1 + μ)]
+    </div>
+
+    <div class="exam-tip">
+        Важно: Закон Гука работает только в упругой зоне. При превышении предела пропорциональности возникает пластическая деформация.
+    </div>
+</section>
+
+<!-- 3. УСЛОВИЯ ПРОЧНОСТИ -->
+<section id="prochnost">
+    <h2>3. УСЛОВИЯ ПРОЧНОСТИ (4 ШТУКИ)</h2>
+
+    <div class="simple">
+        <strong>Простыми словами:</strong><br>
+        Условие прочности — это правило: напряжение в детали не должно превышать то, что материал выдержит с запасом. Как ремень безопасности: должен держать с запасом, а не впритык.
+    </div>
+
+    <h3>Четыре основных условия:</h3>
+
+    <div class="card">
+        <h4>1. Растяжение / сжатие</h4>
+        <div class="formula">σ = N / A ≤ [σ]</div>
+        <p>Нормальное напряжение не должно превышать допускаемое</p>
+        <p><strong>Пример:</strong> трос подъёмника, стойка, колонна</p>
+    </div>
+
+    <div class="card">
+        <h4>2. Сдвиг (срез)</h4>
+        <div class="formula">τ = Q / A ≤ [τ]</div>
+        <p>Касательное напряжение в зоне среза ≤ допускаемого</p>
+        <p><strong>Пример:</strong> заклёпка, болт, шпонка</p>
+    </div>
+
+    <div class="card">
+        <h4>3. Кручение</h4>
+        <div class="formula">τ_max = M_кр / W_p ≤ [τ]</div>
+        <p>Максимальное касательное напряжение от крутящего момента</p>
+        <p><strong>Пример:</strong> вал двигателя, рулевая колонка</p>
+    </div>
+
+    <div class="card">
+        <h4>4. Изгиб</h4>
+        <div class="formula">σ_max = M_изг / W_x ≤ [σ]</div>
+        <p>Максимальное нормальное напряжение от изгибающего момента</p>
+        <p><strong>Пример:</strong> балка, рычаг, стрела крана</p>
+    </div>
+
+    <div class="exam-tip">
+        Допускаемые напряжения: [σ] = σ_предельное / [n], где [n] — коэффициент запаса прочности.
+    </div>
+</section>
+
+<!-- 4. ВИДЫ ДЕФОРМАЦИЙ -->
+<section id="deform">
+    <h2>4. ВИДЫ ДЕФОРМАЦИЙ</h2>
+
+    <div class="simple">
+        <strong>Простыми словами:</strong><br>
+        Деформация — это изменение формы или размера детали под нагрузкой. Бывает упругая (вернётся) и пластическая (останется).
+    </div>
+
+    <h3>Простые виды (один тип нагрузки):</h3>
+    <table>
+        <tr>
+            <th>Вид</th>
+            <th>Что происходит</th>
+            <th>Пример</th>
+            <th>Внутренний фактор</th>
+        </tr>
+        <tr>
+            <td><strong>Растяжение</strong></td>
+            <td>Деталь удлиняется</td>
+            <td>Трос, цепь</td>
+            <td>N (продольная сила)</td>
+        </tr>
+        <tr>
+            <td><strong>Сжатие</strong></td>
+            <td>Деталь укорачивается</td>
+            <td>Стойка, колонна</td>
+            <td>N</td>
+        </tr>
+        <tr>
+            <td><strong>Сдвиг</strong></td>
+            <td>Слои смещаются</td>
+            <td>Заклёпка, болт</td>
+            <td>Q (поперечная сила)</td>
+        </tr>
+        <tr>
+            <td><strong>Кручение</strong></td>
+            <td>Деталь закручивается</td>
+            <td>Вал, ось</td>
+            <td>M_кр</td>
+        </tr>
+        <tr>
+            <td><strong>Изгиб</strong></td>
+            <td>Деталь прогибается</td>
+            <td>Балка, рычаг</td>
+            <td>M_изг + Q</td>
+        </tr>
+    </table>
+
+    <h3>Сложные виды (несколько нагрузок сразу):</h3>
+    <div class="card">
+        <h4>Внецентренное растяжение/сжатие</h4>
+        <p>Сила приложена не в центре → изгиб + растяжение</p>
+        <p><strong>Формула:</strong> σ = N/A ± M·y/I</p>
+    </div>
+    <div class="card">
+        <h4>Косой изгиб</h4>
+        <p>Нагрузка под углом к осям сечения</p>
+        <p><strong>Формула:</strong> σ = M_x·y/I_x + M_y·x/I_y</p>
+    </div>
+    <div class="card">
+        <h4>Изгиб + кручение</h4>
+        <p>Вал передаёт мощность и прогибается</p>
+        <p><strong>Формула (3-я теория прочности):</strong></p>
+        <div class="formula">σ_экв = √(σ² + 4τ²) ≤ [σ]</div>
+    </div>
+
+    <div class="exam-tip">
+        На экзамене: «Простые деформации возникают от одного силового фактора, сложные — от комбинации. Для сложных используются теории прочности».
+    </div>
+</section>
+
+<!-- 5. ПРЯМОЙ ПОПЕРЕЧНЫЙ ИЗГИБ -->
+<section id="izgib">
+    <h2>5. ПРЯМОЙ ПОПЕРЕЧНЫЙ ИЗГИБ</h2>
+
+    <div class="simple">
+        <strong>Простыми словами:</strong><br>
+        Возьми линейку, положи на два пальца и надави в центре. Она прогнётся — это изгиб. Снизу линейка растягивается, сверху — сжимается. Посередине — нейтральный слой (не меняется).
+    </div>
+
+    <div class="pro">
+        <strong>Официально:</strong><br>
+        Прямой поперечный изгиб — деформация, при которой в поперечных сечениях бруса возникают изгибающий момент M и поперечная сила Q, а плоскость действия нагрузки совпадает с главной плоскостью инерции сечения.
+    </div>
+
+    <h3>Главные формулы:</h3>
+    <div class="formula">
+        σ = M · y / I_x
+    </div>
+    <div class="formula">
+        σ_max = M_max / W_x
+    </div>
+
+    <h3>Геометрия сечений:</h3>
+    <table>
+        <tr>
+            <th>Сечение</th>
+            <th>Момент инерции I</th>
+            <th>Момент сопротивления W</th>
+        </tr>
+        <tr>
+            <td><strong>Прямоугольник b×h</strong></td>
+            <td>b·h³/12</td>
+            <td>b·h²/6</td>
+        </tr>
+        <tr>
+            <td><strong>Круг диаметром d</strong></td>
+            <td>π·d⁴/64 ≈ 0,05d⁴</td>
+            <td>π·d³/32 ≈ 0,1d³</td>
+        </tr>
+    </table>
+
+    <h3>Правила знаков:</h3>
+    <ul style="margin-left: 20px; margin-top: 8px;">
+        <li><strong>Q > 0:</strong> если сила слева направлена вверх или справа вниз</li>
+        <li><strong>M > 0:</strong> если балка прогибается вниз (выпуклостью вниз)</li>
+    </ul>
+
+    <div class="exam-tip">
+        На экзамене: «При изгибе нормальные напряжения распределены линейно по высоте сечения, максимум — на крайних волокнах. Проверяем по условию σ_max = M/W ≤ [σ]».
+    </div>
+</section>
+
+<!-- 6. УДЛИНЕНИЕ -->
+<section id="udlinenie">
+    <h2>6. УДЛИНЕНИЕ</h2>
+
+    <div class="simple">
+        <strong>Простыми словами:</strong><br>
+        Удлинение — это насколько деталь стала длиннее после нагрузки. Бывает абсолютное (в мм) и относительное (в % или долях).
+    </div>
+
+    <h3>Три главные формулы:</h3>
+    <div class="formula">
+        Δl = l₁ - l₀ &nbsp;&nbsp;&nbsp;(абсолютное удлинение)
+    </div>
+    <div class="formula">
+        ε = Δl / l₀ &nbsp;&nbsp;&nbsp;(относительное удлинение)
+    </div>
+    <div class="formula">
+        Δl = (N · l) / (E · A) &nbsp;&nbsp;&nbsp;(по закону Гука)
+    </div>
+
+    <h3>От чего зависит удлинение:</h3>
+    <table>
+        <tr>
+            <th>Если увеличить...</th>
+            <th>Удлинение Δl...</th>
+        </tr>
+        <tr>
+            <td>Силу N</td>
+            <td>увеличится</td>
+        </tr>
+        <tr>
+            <td>Длину l</td>
+            <td>увеличится</td>
+        </tr>
+        <tr>
+            <td>Площадь A</td>
+            <td>уменьшится</td>
+        </tr>
+        <tr>
+            <td>Модуль E (жёстче материал)</td>
+            <td>уменьшится</td>
+        </tr>
+    </table>
+
+    <div class="exam-tip">
+        Лайфхак: Если в задаче просят найти удлинение — сразу пиши Δl = (N·l)/(E·A), подставляй цифры, не забудь перевести всё в мм и Н.
+    </div>
+</section>
+
+<!-- АЛГОРИТМ РЕШЕНИЯ ЗАДАЧИ -->
+<section id="algorithm">
+    <h2>АЛГОРИТМ РЕШЕНИЯ ЗАДАЧИ</h2>
+
+    <div class="simple">
+        <strong>Простыми словами:</strong><br>
+        1) Нарисуй, что на что давит. 2) Пойми, где деталь может сломаться. 3) Посчитай напряжение. 4) Сравни с тем, что материал выдержит. 5) Скажи: «всё ок» или «надо толще».
+    </div>
+
+    <h3>По шагам (официально):</h3>
+    <ol style="margin-left: 20px; margin-top: 8px;">
+        <li><strong>Схема:</strong> Отбрось связи, замени реакциями, нанеси нагрузки</li>
+        <li><strong>Метод сечений:</strong> Разрежь мысленно, найди N, Q, M — построй эпюры</li>
+        <li><strong>Опасное сечение:</strong> Где внутренний фактор максимален</li>
+        <li><strong>Напряжение:</strong> Подставь в нужную формулу из условий прочности</li>
+        <li><strong>Проверка:</strong> σ_расч ≤ [σ] ?</li>
+        <li><strong>Вывод:</strong> «Прочность обеспечена» или «не обеспечена, увеличить сечение»</li>
+    </ol>
+
+    <div class="exam-tip">
+        Совет: Всегда пиши единицы измерения! 160 МПа, а не просто 160. Преподаватели это учитывают.
+    </div>
+</section>
+
+<!-- ЧЕК-ЛИСТ -->
+<section id="checklist">
+    <h2>ЧЕК-ЛИСТ ПОДГОТОВКИ</h2>
+
+    <label class="check"><input type="checkbox"> Назвал σ и τ, единицы (МПа)</label>
+    <label class="check"><input type="checkbox"> Закон Гука: σ=E·ε и Δl=(N·l)/(E·A)</label>
+    <label class="check"><input type="checkbox"> 4 условия прочности — с формулами</label>
+    <label class="check"><input type="checkbox"> Простые/сложные деформации — по 2 примера</label>
+    <label class="check"><input type="checkbox"> Изгиб: σ_max = M/W, эпюры</label>
+    <label class="check"><input type="checkbox"> Удлинение: от чего зависит</label>
+    <label class="check"><input type="checkbox"> Решил 3 задачи сам</label>
+
+    <div class="exam-tip" style="margin-top: 16px;">
+        Финальный совет: На экзамене сначала скажи определение → потом формулу → потом единицы → потом пример. Это гарантированные 3–4 балла. Задача + чёткий ответ = 5.
+    </div>
+</section>
+
+<!-- ТЕСТ -->
+<section id="test">
+    <h2>ПРОВЕРОЧНЫЙ ТЕСТ</h2>
+    <p style="margin-bottom: 12px; font-size: 0.9rem; color: #666;">Ответьте на вопросы для проверки знаний</p>
+
+    <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <div class="quiz-container" id="quizContainer">
+
+        <div class="question" data-correct="2">
+            <h4>1. Как обозначается нормальное напряжение?</h4>
+            <div class="options">
+                <label><input type="radio" name="q1" value="1"> τ (тау)</label>
+                <label><input type="radio" name="q1" value="2"> σ (сигма)</label>
+                <label><input type="radio" name="q1" value="3"> ε (эпсилон)</label>
+                <label><input type="radio" name="q1" value="4"> γ (гамма)</label>
+            </div>
+        </div>
+
+        <div class="question" data-correct="1">
+            <h4>2. Чему равен модуль Юнга для стали?</h4>
+            <div class="options">
+                <label><input type="radio" name="q2" value="1"> 2·10⁵ МПа</label>
+                <label><input type="radio" name="q2" value="2"> 2·10⁴ МПа</label>
+                <label><input type="radio" name="q2" value="3"> 2·10⁶ МПа</label>
+                <label><input type="radio" name="q2" value="4"> 8·10⁴ МПа</label>
+            </div>
+        </div>
+
+        <div class="question" data-correct="3">
+            <h4>3. Формула закона Гука при растяжении:</h4>
+            <div class="options">
+                <label><input type="radio" name="q3" value="1"> τ = G·γ</label>
+                <label><input type="radio" name="q3" value="2"> σ = N/A</label>
+                <label><input type="radio" name="q3" value="3"> σ = E·ε</label>
+                <label><input type="radio" name="q3" value="4"> Δl = N·l</label>
+            </div>
+        </div>
+
+        <div class="question" data-correct="2">
+            <h4>4. Условие прочности при изгибе:</h4>
+            <div class="options">
+                <label><input type="radio" name="q4" value="1"> σ = N/A ≤ [σ]</label>
+                <label><input type="radio" name="q4" value="2"> σ_max = M/W ≤ [σ]</label>
+                <label><input type="radio" name="q4" value="3"> τ = Q/A ≤ [τ]</label>
+                <label><input type="radio" name="q4" value="4"> τ = M/W_p ≤ [τ]</label>
+            </div>
+        </div>
+
+        <div class="question" data-correct="1">
+            <h4>5. Сколько простых видов деформаций существует?</h4>
+            <div class="options">
+                <label><input type="radio" name="q5" value="1"> 4</label>
+                <label><input type="radio" name="q5" value="2"> 3</label>
+                <label><input type="radio" name="q5" value="3"> 5</label>
+                <label><input type="radio" name="q5" value="4"> 6</label>
+            </div>
+        </div>
+
+        <div class="question" data-correct="3">
+            <h4>6. Формула для расчёта удлинения по закону Гука:</h4>
+            <div class="options">
+                <label><input type="radio" name="q6" value="1"> Δl = N·A/(E·l)</label>
+                <label><input type="radio" name="q6" value="2"> Δl = E·A/(N·l)</label>
+                <label><input type="radio" name="q6" value="3"> Δl = (N·l)/(E·A)</label>
+                <label><input type="radio" name="q6" value="4"> Δl = N·l·E·A</label>
+            </div>
+        </div>
+
+        <div class="question" data-correct="2">
+            <h4>7. Что такое касательное напряжение?</h4>
+            <div class="options">
+                <label><input type="radio" name="q7" value="1"> Напряжение, действующее перпендикулярно сечению</label>
+                <label><input type="radio" name="q7" value="2"> Напряжение, действующее в плоскости сечения</label>
+                <label><input type="radio" name="q7" value="3"> Напряжение при растяжении</label>
+                <label><input type="radio" name="q7" value="4"> Напряжение при сжатии</label>
+            </div>
+        </div>
+
+        <div class="question" data-correct="1">
+            <h4>8. Закон Гука при сдвиге записывается как:</h4>
+            <div class="options">
+                <label><input type="radio" name="q8" value="1"> τ = G·γ</label>
+                <label><input type="radio" name="q8" value="2"> σ = E·ε</label>
+                <label><input type="radio" name="q8" value="3"> τ = E·γ</label>
+                <label><input type="radio" name="q8" value="4"> σ = G·ε</label>
+            </div>
+        </div>
+
+        <div class="question" data-correct="3">
+            <h4>9. Момент сопротивления для круга диаметром d:</h4>
+            <div class="options">
+                <label><input type="radio" name="q9" value="1"> π·d⁴/64</label>
+                <label><input type="radio" name="q9" value="2"> π·d³/16</label>
+                <label><input type="radio" name="q9" value="3"> π·d³/32</label>
+                <label><input type="radio" name="q9" value="4"> π·d⁴/32</label>
+            </div>
+        </div>
+
+        <div class="question" data-correct="2">
+            <h4>10. Условие прочности при кручении:</h4>
+            <div class="options">
+                <label><input type="radio" name="q10" value="1"> σ = M/W ≤ [σ]</label>
+                <label><input type="radio" name="q10" value="2"> τ_max = M_кр/W_p ≤ [τ]</label>
+                <label><input type="radio" name="q10" value="3"> τ = Q/A ≤ [τ]</label>
+                <label><input type="radio" name="q10" value="4"> σ = N/A ≤ [σ]</label>
+            </div>
+        </div>
+
+        <button onclick="checkQuiz()">Проверить ответы</button>
+        <div class="result" id="quizResult"></div>
+
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <p>ИПСА ГПС МЧС России | Специальность 20.05.01 Пожарная безопасность</p>
+    <p>Рабочая программа дисциплины «Прикладная механика», 2024</p>
+</footer>
+
+<script>
+    // Quiz functionality
+    function checkQuiz() {
+        let score = 0;
+        const total = 10;
+        const questions = document.querySelectorAll('.question');
+
+        questions.forEach((question, index) => {
+            const correct = question.getAttribute('data-correct');
+            const selected = document.querySelector(`input[name="q${index + 1}"]:checked`);
+            const resultDiv = question.querySelector('.result');
+
+            // Remove previous result
+            const oldResult = question.querySelector('.result');
+            if (oldResult) oldResult.remove();
+
+            if (selected && selected.value === correct) {
+                score++;
+                question.style.borderColor = '#22c55e';
+                question.style.background = '#f0fdf4';
+            } else {
+                question.style.borderColor = '#ef4444';
+                question.style.background = '#fef2f2';
+            }
+        });
+
+        const percentage = Math.round((score / total) * 100);
+        const resultDiv = document.getElementById('quizResult');
+        resultDiv.style.display = 'block';
+
+        if (percentage >= 80) {
+            resultDiv.className = 'result correct';
+            resultDiv.innerHTML = `Результат: ${score} из ${total} (${percentage}%). Отлично! Вы готовы к экзамену.`;
+        } else if (percentage >= 60) {
+            resultDiv.className = 'result correct';
+            resultDiv.innerHTML = `Результат: ${score} из ${total} (${percentage}%). Хорошо, но нужно ещё повторить.`;
+        } else {
+            resultDiv.className = 'result incorrect';
+            resultDiv.innerHTML = `Результат: ${score} из ${total} (${percentage}%). Нужно серьёзно подготовиться.`;
+        }
+
+        // Update progress
+        document.getElementById('progressFill').style.width = percentage + '%';
+    }
+
+    // Checklist progress
+    document.querySelectorAll('.checklist input[type="checkbox"]').forEach(cb => {
+        cb.addEventListener('change', updateProgress);
+    });
+
+    function updateProgress() {
+        const total = document.querySelectorAll('.check input[type="checkbox"]').length;
+        const checked = document.querySelectorAll('.check input[type="checkbox"]:checked').length;
+        const percentage = Math.round(checked / total * 100);
+        document.getElementById('progressFill').style.width = percentage + '%';
+    }
+
+    // Smooth scroll for navigation
+    document.querySelectorAll('nav a').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+
+    // Print support
+    document.addEventListener('keydown', function(e) {
+        if ((e.ctrlKey || e.metaKey) && e.key === 'p') {
+            e.preventDefault();
+            window.print();
+        }
+    });
+</script>
+
+</body>
+</html>
